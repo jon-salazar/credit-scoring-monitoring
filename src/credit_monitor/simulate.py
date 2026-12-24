@@ -8,19 +8,21 @@ from . import config
 SHOCKED_COLUMNS = ["PAY_1", "LIMIT_BAL", "PAY_AMT1"]
 
 
-def data_drift(
+def perturb_inputs(
     df: pd.DataFrame,
     intensity: float,
     columns: list[str] = SHOCKED_COLUMNS,
     seed: int = config.SEED,
 ) -> pd.DataFrame:
-    """Simula uma piora econômica em três variáveis, com intensidade de 0 a 1.
+    """Perturba três variáveis de entrada, com intensidade de 0 a 1, e mantém o rótulo.
 
     - PAY_1: até 45% dos clientes acumulam mais um ou dois meses de atraso.
     - LIMIT_BAL: o banco corta até 50% do limite.
     - PAY_AMT1: o último pagamento cai até 60%.
 
-    Muda só a distribuição das entradas, P(X). O alvo fica igual.
+    A distribuição das entradas, P(X), muda. Como cada cliente conserva o rótulo que
+    já tinha, a relação P(Y|X) também muda: um bom pagador passa a exibir atraso. Por
+    isso, não é data drift puro. Para esse caso, ver `covariate_shift`.
     """
     if intensity == 0:
         return df.copy()
@@ -40,6 +42,20 @@ def data_drift(
     return shocked
 
 
+def covariate_shift(
+    df: pd.DataFrame, like: pd.DataFrame, column: str = "PAY_1", seed: int = config.SEED
+) -> pd.DataFrame:
+    """Data drift puro: `column` passa a ter a distribuição que tem em `like`.
+
+    Sorteia linhas inteiras com reposição, sem editar nenhuma. Muda P(X) e preserva
+    P(Y|X), porque cada perfil de cliente mantém o próprio comportamento.
+    """
+    wanted = like[column].value_counts(normalize=True)
+    current = df[column].value_counts(normalize=True)
+    weights = df[column].map(wanted / current).fillna(0)
+    return df.sample(len(df), replace=True, weights=weights, random_state=seed, ignore_index=True)
+
+
 def concept_drift(df: pd.DataFrame, intensity: float, seed: int = config.SEED) -> pd.DataFrame:
     """Muda a relação entre entradas e alvo, P(Y|X), sem tocar nas entradas.
 
@@ -55,8 +71,8 @@ def concept_drift(df: pd.DataFrame, intensity: float, seed: int = config.SEED) -
 
 
 def production_batch(df: pd.DataFrame, intensity: float, seed: int = config.SEED) -> pd.DataFrame:
-    """Lote de produção com os dois tipos de drift na mesma intensidade."""
-    return data_drift(concept_drift(df, intensity, seed), intensity, seed=seed)
+    """Lote de produção com entradas perturbadas e concept drift, na mesma intensidade."""
+    return perturb_inputs(concept_drift(df, intensity, seed), intensity, seed=seed)
 
 
 def corrupt(df: pd.DataFrame, seed: int = config.SEED) -> pd.DataFrame:

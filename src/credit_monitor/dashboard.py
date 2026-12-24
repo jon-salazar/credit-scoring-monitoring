@@ -4,6 +4,7 @@ from html import escape
 from pathlib import Path
 
 from . import config
+from .causal import PURE_SHIFT
 from .simulate import SHOCKED_COLUMNS
 
 ICONS = {"OK": "✓", "ALERTA": "!", "CRÍTICO": "✕"}
@@ -208,6 +209,16 @@ def _alerts_table(result) -> str:
     return _table(["Lote", "Nível", "Regra", "Valor"], rows)
 
 
+def _omitted_table(result) -> str:
+    names = {"SEX": "Sexo", "EDUCATION": "Escolaridade", "MARRIAGE": "Estado civil", "AGE": "Idade"}
+    rows = []
+    for item in result["meses"]:
+        groups = [group.split(": ", 1) for group in item["grupos_nao_avaliados"]]
+        text = "; ".join(f"{names[attribute]}: {group}" for attribute, group in groups)
+        rows.append([item["lote"], escape(text) or "nenhum"])
+    return _table(["Lote", "Grupos com menos de 100 clientes"], rows)
+
+
 def _tasks_table(result) -> str:
     grouped = {}
     for task in result["tarefas"]:
@@ -247,7 +258,9 @@ def write(result: dict, path: Path) -> None:
         ("Aprovação", [m["taxa_aprovacao"] for m in metrics]),
         ("Inadimplência", [m["inadimplencia_real"] for m in metrics]),
     ]
-    causal = [(r["cenario"], -r["efeito_auc"]) for r in result["analise_causal"][1:]]
+    scenarios = {r["cenario"]: r for r in result["analise_causal"]}
+    pure = scenarios.pop(PURE_SHIFT)
+    causal = [(name, -r["efeito_auc"]) for name, r in list(scenarios.items())[1:]]
     auc = [m["auc"] for m in metrics]
     auc_low = min(0.5, int(min(auc) * 10) / 10)
     memory = max(m["memoria_mb"] for m in metrics)
@@ -257,7 +270,8 @@ def write(result: dict, path: Path) -> None:
     sections = [
         f"""<section class="wide"><h2>Saúde por lote</h2>
 <p>Referência com {count} clientes e AUC de {_number(baseline["auc"])}.
-O drift é simulado e cresce a partir do mês 3.</p>{_batches_table(result)}</section>""",
+O drift é simulado e cresce a partir do mês 3. O AUC supõe que o resultado de cada cliente já é
+conhecido; na prática, ele chega semanas depois.</p>{_batches_table(result)}</section>""",
         f"""<section><h2>AUC do modelo</h2><p>A linha tracejada é o limite crítico: 0,05 abaixo
 da referência.</p>{
             _line_chart(
@@ -285,11 +299,18 @@ considerada em drift.</p>{_legend([n for n, _ in psi])}{
 {_percent(baseline["inadimplencia_real"])}.</p>{_legend([n for n, _ in approval])}{
             _line_chart(labels, approval, 0, 1, lambda v: _number(v * 100, 0) + "%")
         }</section>""",
-        f"""<section><h2>O que causou a perda de AUC</h2><p>Cada barra é um cenário nas mesmas {
+        f"""<section><h2>Perda de AUC por intervenção simulada</h2><p>Cada barra é um cenário nas
+mesmas {
             f"{result['linhas_producao']:,}".replace(",", ".")
-        } linhas de produção.</p>{_bars(causal)}</section>""",
+        } linhas de produção. O tamanho depende da intensidade escolhida.</p>{_bars(causal)}
+<p>Com data drift puro em PAY_1, sem mudar o comportamento dos clientes, o AUC vai de
+{_number(result["analise_causal"][0]["auc"])} para {_number(pure["auc"])}.</p></section>""",
         f"""<section class="wide"><h2>Alertas</h2><p>Primeiro o lote bloqueado, depois os meses,
 do mais recente ao mais antigo.</p>{_alerts_table(result)}</section>""",
+        f"""<section class="wide"><h2>Viés: grupos não avaliados</h2><p>Grupos pequenos ficam
+fora da razão de aprovação. Isso não significa ausência de viés.</p>{
+            _omitted_table(result)
+        }</section>""",
         f"""<section class="wide"><h2>Pipeline e infraestrutura</h2><p>Pico de
 {_number(memory, 0)} MB de memória. Escoragem mais lenta em {_number(latency, 0)} ms por lote.
 Trace {result["trace_id"][:8]}.</p>{_tasks_table(result)}</section>""",
