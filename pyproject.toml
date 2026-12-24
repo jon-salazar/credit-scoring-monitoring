@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "credit-monitor"
+version = "1.0.0"
+description = "Validação de dados, detecção de drift e observabilidade para um modelo de credit scoring"
+requires-python = ">=3.11"
+dependencies = [
+    "evidently==0.7.23",
+    "mlflow==3.19.0",
+    "pandas>=2.2,<3",
+    "pandera[pandas]==0.37.1",
+    "psutil>=5.9",
+    "scikit-learn>=1.6,<2",
+    "xlrd>=2.0.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.9"]
+
+[project.scripts]
+credit-monitor = "credit_monitor.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::SyntaxWarning", "ignore::DeprecationWarning", "ignore::FutureWarning"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
