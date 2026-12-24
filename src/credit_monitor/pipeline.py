@@ -118,6 +118,7 @@ def process_batch(name, batch, classifier, reference_scored, baseline, log: Pipe
         with log.task("desempenho", lote=name, linhas=len(batch)):
             metrics = model.performance(scored)
             impact = fairness.disparate_impact(fairness.audit(scored))
+            omitted = fairness.not_evaluated(scored)
         features = table.drop(index="PD")["status"]
         drifted = features.index[features == "drift"].tolist()
         watched = features.index[features == "atenção"].tolist()
@@ -132,6 +133,8 @@ def process_batch(name, batch, classifier, reference_scored, baseline, log: Pipe
         for alert in alerts:
             level = "CRITICAL" if alert["nivel"] == "CRÍTICO" else "WARNING"
             log.event("alert", level, lote=name, **alert)
+        if omitted:
+            log.event("groups_not_evaluated", lote=name, grupos=omitted)
         log.event("batch_processed", lote=name, status=status, alertas=len(alerts))
         mlflow.set_tags(
             {
@@ -139,6 +142,7 @@ def process_batch(name, batch, classifier, reference_scored, baseline, log: Pipe
                 "status": status,
                 "variaveis_com_drift": ", ".join(drifted) or "nenhuma",
                 "variaveis_em_atencao": ", ".join(watched) or "nenhuma",
+                "grupos_nao_avaliados": ", ".join(omitted) or "nenhum",
             }
         )
         mlflow.log_metrics(metrics | {"alertas": len(alerts), "linhas_escoradas": len(batch)})
@@ -149,6 +153,7 @@ def process_batch(name, batch, classifier, reference_scored, baseline, log: Pipe
             "linhas_escoradas": len(batch),
             "linhas_invalidas": 0,
             "alertas": alerts,
+            "grupos_nao_avaliados": omitted,
             "metricas": metrics,
             "psi": table["psi"].round(4).to_dict(),
         }

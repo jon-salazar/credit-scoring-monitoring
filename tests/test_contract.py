@@ -56,3 +56,9 @@ def test_corrupted_batch_is_blocked(clean):
 def test_summary_does_not_expose_client_values(clean):
     summary = contract.validate(simulate.corrupt(clean.head(500)), "corrompido").summary()
     assert list(summary.columns) == ["coluna", "regra", "violacoes"]
+
+
+def test_empty_batch_is_blocked(clean):
+    result = contract.validate(clean.head(0), "vazio")
+    assert not result.approved
+    assert result.summary()["regra"].tolist() == ["lote vazio"]

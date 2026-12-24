@@ -56,8 +56,11 @@ def performance(scored: pd.DataFrame) -> dict[str, float]:
     cost = config.COST_FALSE_NEGATIVE * (bad & (refused == 0)) + config.COST_FALSE_POSITIVE * (
         ~bad & (refused == 1)
     )
+    # Com uma classe só, o AUC não existe. NaN faz o monitor avisar que não mediu.
+    both_classes = scored[config.TARGET].nunique() == 2
+    auc = roc_auc_score(scored[config.TARGET], scored["PD"]) if both_classes else float("nan")
     return {
-        "auc": float(roc_auc_score(scored[config.TARGET], scored["PD"])),
+        "auc": float(auc),
         "brier": float(brier_score_loss(scored[config.TARGET], scored["PD"])),
         "recall_inadimplentes": float(recall_score(scored[config.TARGET], refused)),
         "taxa_aprovacao": float(scored["APPROVED"].mean()),

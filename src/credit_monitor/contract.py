@@ -76,6 +76,10 @@ class BatchRejectedError(Exception):
 
 def validate(df: pd.DataFrame, batch: str, with_target: bool = True) -> ValidationResult:
     """Avalia todas as regras de uma vez, para o relatório listar tudo que está errado."""
+    if df.empty:
+        # Sem linhas, nenhuma regra por coluna é violada, e o lote passaria.
+        failure = pd.DataFrame({"column": [None], "check": ["lote vazio"], "index": [None]})
+        return ValidationResult(batch, 0, 0, failure)
     try:
         build_contract(with_target).validate(df, lazy=True)
     except pa.errors.SchemaErrors as error:

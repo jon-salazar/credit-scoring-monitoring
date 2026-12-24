@@ -2,6 +2,7 @@
 
 import json
 import logging
+import math
 import time
 import uuid
 from contextlib import contextmanager
@@ -73,7 +74,10 @@ def _level(value: float, limits: tuple[float, float], lower_is_worse: bool = Fal
 def evaluate_health(
     metrics: dict, baseline: dict, drifted: list[str], watched: list[str] = ()
 ) -> list[dict]:
-    """Aplica os limites de saúde e devolve um alerta por limite violado."""
+    """Aplica os limites de saúde e devolve um alerta por limite violado.
+
+    Métrica que não pôde ser calculada também gera alerta: não medido não é OK.
+    """
     checks = [
         ("queda_auc", baseline["auc"] - metrics["auc"], config.AUC_DROP_LIMITS, False),
         ("psi_score", metrics["psi_score"], config.SCORE_PSI_LIMITS, False),
@@ -89,6 +93,11 @@ def evaluate_health(
     ]
     alerts = []
     for name, value, limits, lower_is_worse in checks:
+        if math.isnan(value):
+            alerts.append(
+                {"metrica": name, "nivel": "ALERTA", "valor": None, "detalhe": "não avaliado"}
+            )
+            continue
         level = _level(value, limits, lower_is_worse)
         if level != "OK":
             alerts.append({"metrica": name, "nivel": level, "valor": round(float(value), 4)})
