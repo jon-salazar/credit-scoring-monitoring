@@ -1,0 +1,3 @@
+modelo,auc,AGE,EDUCATION,MARRIAGE,SEX
+sem atributos pessoais (adotado),0.7820,0.8659,0.7699,0.8852,0.9583
+com atributos pessoais,0.7826,0.8567,0.7047,0.8661,0.9413

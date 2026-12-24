@@ -1,0 +1,8 @@
+coluna,regra,violacoes
+CLIENT_KEY,cliente duplicado,39
+AGE,idade fora de 18 a 100,39
+EDUCATION,código fora do domínio,39
+PAY_1,atraso fora de -2 a 9,39
+PAY_AMT1,valor abaixo de 0,39
+LIMIT_BAL,valor nulo,39
+LIMIT_BAL,dtype('int64'),39

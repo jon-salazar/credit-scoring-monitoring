@@ -1,0 +1,882 @@
+{
+  "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+  "linhas_referencia": 17979,
+  "linhas_producao": 11986,
+  "linha_de_base": {
+    "auc": 0.7820305354903724,
+    "brier": 0.13390512995889609,
+    "recall_inadimplentes": 0.6196581196581197,
+    "taxa_aprovacao": 0.7223983536347961,
+    "pd_media": 0.2215138122326121,
+    "inadimplencia_real": 0.22125813449023862,
+    "inadimplencia_aprovados": 0.11649214659685864,
+    "custo_medio": 0.39295845152678127,
+    "impacto_desigual": 0.7698966545919455
+  },
+  "bloqueado": {
+    "lote": "lote corrompido",
+    "linhas_recebidas": 2037,
+    "linhas_escoradas": 0,
+    "situacao": "BLOQUEADO",
+    "status": "CRÍTICO",
+    "alertas": [
+      {
+        "metrica": "contrato_de_dados",
+        "nivel": "CRÍTICO",
+        "valor": 234,
+        "detalhe": "lote 'lote corrompido' bloqueado: 7 regras violadas, 234 de 2037 linhas com erro"
+      }
+    ],
+    "linhas_invalidas": 234,
+    "violacoes": [
+      {
+        "coluna": "CLIENT_KEY",
+        "regra": "cliente duplicado",
+        "violacoes": 39
+      },
+      {
+        "coluna": "AGE",
+        "regra": "idade fora de 18 a 100",
+        "violacoes": 39
+      },
+      {
+        "coluna": "EDUCATION",
+        "regra": "código fora do domínio",
+        "violacoes": 39
+      },
+      {
+        "coluna": "PAY_1",
+        "regra": "atraso fora de -2 a 9",
+        "violacoes": 39
+      },
+      {
+        "coluna": "PAY_AMT1",
+        "regra": "valor abaixo de 0",
+        "violacoes": 39
+      },
+      {
+        "coluna": "LIMIT_BAL",
+        "regra": "valor nulo",
+        "violacoes": 39
+      },
+      {
+        "coluna": "LIMIT_BAL",
+        "regra": "dtype('int64')",
+        "violacoes": 39
+      }
+    ]
+  },
+  "meses": [
+    {
+      "lote": "mês 1",
+      "linhas_recebidas": 1998,
+      "linhas_escoradas": 1998,
+      "situacao": "PROCESSADO",
+      "status": "OK",
+      "linhas_invalidas": 0,
+      "alertas": [],
+      "metricas": {
+        "auc": 0.761485781730347,
+        "brier": 0.145345201433965,
+        "recall_inadimplentes": 0.5958333333333333,
+        "taxa_aprovacao": 0.7122122122122122,
+        "pd_media": 0.2256141804988651,
+        "inadimplencia_real": 0.24024024024024024,
+        "inadimplencia_aprovados": 0.13633169360505973,
+        "custo_medio": 0.43593593593593594,
+        "psi_score": 0.005947450514572756,
+        "impacto_desigual": 0.9112284069097888,
+        "latencia_ms": 7.1,
+        "memoria_mb": 442.7,
+        "cpu_segundos": 33.6
+      },
+      "psi": {
+        "PAY_AMT2": 0.0227,
+        "BILL_AMT5": 0.0163,
+        "BILL_AMT3": 0.0138,
+        "PAY_AMT6": 0.0126,
+        "PAY_AMT5": 0.0124,
+        "PAY_AMT1": 0.0113,
+        "BILL_AMT2": 0.011,
+        "PAY_4": 0.0109,
+        "BILL_AMT1": 0.0094,
+        "PAY_AMT3": 0.0092,
+        "PAY_AMT4": 0.0086,
+        "BILL_AMT6": 0.0083,
+        "LIMIT_BAL": 0.0081,
+        "PAY_5": 0.0078,
+        "PAY_6": 0.0078,
+        "PAY_3": 0.0072,
+        "PD": 0.0059,
+        "BILL_AMT4": 0.0059,
+        "PAY_1": 0.0041,
+        "PAY_2": 0.0038
+      }
+    },
+    {
+      "lote": "mês 2",
+      "linhas_recebidas": 1998,
+      "linhas_escoradas": 1998,
+      "situacao": "PROCESSADO",
+      "status": "ALERTA",
+      "linhas_invalidas": 0,
+      "alertas": [
+        {
+          "metrica": "queda_auc",
+          "nivel": "ALERTA",
+          "valor": 0.0316
+        },
+        {
+          "metrica": "impacto_desigual",
+          "nivel": "ALERTA",
+          "valor": 0.8449
+        }
+      ],
+      "metricas": {
+        "auc": 0.7504708946616662,
+        "brier": 0.13430924215567447,
+        "recall_inadimplentes": 0.5811138014527845,
+        "taxa_aprovacao": 0.7257257257257257,
+        "pd_media": 0.21923802003575169,
+        "inadimplencia_real": 0.2067067067067067,
+        "inadimplencia_aprovados": 0.1193103448275862,
+        "custo_medio": 0.4139139139139139,
+        "psi_score": 0.020762023148194787,
+        "impacto_desigual": 0.8448510706068239,
+        "latencia_ms": 7.3,
+        "memoria_mb": 446.9,
+        "cpu_segundos": 35.3
+      },
+      "psi": {
+        "PAY_AMT2": 0.0227,
+        "PD": 0.0208,
+        "BILL_AMT3": 0.0191,
+        "BILL_AMT1": 0.0187,
+        "PAY_AMT3": 0.0121,
+        "PAY_AMT4": 0.0109,
+        "BILL_AMT5": 0.0105,
+        "PAY_AMT1": 0.0104,
+        "PAY_AMT5": 0.0099,
+        "LIMIT_BAL": 0.0096,
+        "PAY_2": 0.0095,
+        "BILL_AMT6": 0.009,
+        "PAY_AMT6": 0.0085,
+        "BILL_AMT4": 0.0083,
+        "PAY_3": 0.0082,
+        "PAY_1": 0.008,
+        "PAY_5": 0.0068,
+        "BILL_AMT2": 0.0061,
+        "PAY_6": 0.0052,
+        "PAY_4": 0.0038
+      }
+    },
+    {
+      "lote": "mês 3",
+      "linhas_recebidas": 1998,
+      "linhas_escoradas": 1998,
+      "situacao": "PROCESSADO",
+      "status": "CRÍTICO",
+      "linhas_invalidas": 0,
+      "alertas": [
+        {
+          "metrica": "queda_auc",
+          "nivel": "CRÍTICO",
+          "valor": 0.0701
+        },
+        {
+          "metrica": "impacto_desigual",
+          "nivel": "ALERTA",
+          "valor": 0.8167
+        },
+        {
+          "metrica": "variaveis_em_atencao",
+          "nivel": "ALERTA",
+          "valor": 3,
+          "detalhe": "LIMIT_BAL, PAY_1, PAY_AMT1"
+        }
+      ],
+      "metricas": {
+        "auc": 0.7119118825100134,
+        "brier": 0.16674070472562122,
+        "recall_inadimplentes": 0.538,
+        "taxa_aprovacao": 0.6836836836836837,
+        "pd_media": 0.2464479661249044,
+        "inadimplencia_real": 0.2502502502502503,
+        "inadimplencia_aprovados": 0.16910688140556368,
+        "custo_medio": 0.5285285285285285,
+        "psi_score": 0.025397660057225192,
+        "impacto_desigual": 0.8167203175884301,
+        "latencia_ms": 6.7,
+        "memoria_mb": 447.6,
+        "cpu_segundos": 37.4
+      },
+      "psi": {
+        "LIMIT_BAL": 0.175,
+        "PAY_1": 0.0475,
+        "PD": 0.0254,
+        "PAY_AMT4": 0.0157,
+        "PAY_AMT2": 0.0153,
+        "BILL_AMT6": 0.015,
+        "BILL_AMT5": 0.0146,
+        "PAY_AMT3": 0.0124,
+        "BILL_AMT3": 0.0123,
+        "PAY_AMT1": 0.0114,
+        "PAY_2": 0.0109,
+        "PAY_AMT5": 0.0101,
+        "PAY_AMT6": 0.0088,
+        "BILL_AMT2": 0.0071,
+        "BILL_AMT1": 0.007,
+        "BILL_AMT4": 0.0052,
+        "PAY_3": 0.0046,
+        "PAY_4": 0.0029,
+        "PAY_5": 0.0014,
+        "PAY_6": 0.001
+      }
+    },
+    {
+      "lote": "mês 4",
+      "linhas_recebidas": 1998,
+      "linhas_escoradas": 1998,
+      "situacao": "PROCESSADO",
+      "status": "CRÍTICO",
+      "linhas_invalidas": 0,
+      "alertas": [
+        {
+          "metrica": "queda_auc",
+          "nivel": "CRÍTICO",
+          "valor": 0.1102
+        },
+        {
+          "metrica": "psi_score",
+          "nivel": "ALERTA",
+          "valor": 0.1531
+        },
+        {
+          "metrica": "variacao_aprovacao",
+          "nivel": "CRÍTICO",
+          "valor": 0.1013
+        },
+        {
+          "metrica": "impacto_desigual",
+          "nivel": "ALERTA",
+          "valor": 0.8485
+        },
+        {
+          "metrica": "variaveis_em_atencao",
+          "nivel": "ALERTA",
+          "valor": 3,
+          "detalhe": "LIMIT_BAL, PAY_1, PAY_AMT1"
+        }
+      ],
+      "metricas": {
+        "auc": 0.671865546699825,
+        "brier": 0.20115804374030466,
+        "recall_inadimplentes": 0.5659432387312187,
+        "taxa_aprovacao": 0.6211211211211212,
+        "pd_media": 0.2824553281841477,
+        "inadimplencia_real": 0.2997997997997998,
+        "inadimplencia_aprovados": 0.20950846091861403,
+        "custo_medio": 0.5995995995995996,
+        "psi_score": 0.15312668820187747,
+        "impacto_desigual": 0.8485131782388263,
+        "latencia_ms": 6.8,
+        "memoria_mb": 448.7,
+        "cpu_segundos": 39.3
+      },
+      "psi": {
+        "LIMIT_BAL": 0.2268,
+        "PAY_1": 0.2009,
+        "PD": 0.1531,
+        "BILL_AMT5": 0.0194,
+        "PAY_AMT1": 0.0182,
+        "PAY_AMT2": 0.0159,
+        "PAY_AMT4": 0.0151,
+        "BILL_AMT3": 0.0127,
+        "BILL_AMT1": 0.0123,
+        "PAY_AMT3": 0.0104,
+        "BILL_AMT2": 0.0103,
+        "BILL_AMT6": 0.0098,
+        "BILL_AMT4": 0.0086,
+        "PAY_AMT6": 0.0083,
+        "PAY_AMT5": 0.0069,
+        "PAY_3": 0.0041,
+        "PAY_4": 0.0038,
+        "PAY_5": 0.0034,
+        "PAY_2": 0.0034,
+        "PAY_6": 0.002
+      }
+    },
+    {
+      "lote": "mês 5",
+      "linhas_recebidas": 1997,
+      "linhas_escoradas": 1997,
+      "situacao": "PROCESSADO",
+      "status": "CRÍTICO",
+      "linhas_invalidas": 0,
+      "alertas": [
+        {
+          "metrica": "queda_auc",
+          "nivel": "CRÍTICO",
+          "valor": 0.1465
+        },
+        {
+          "metrica": "psi_score",
+          "nivel": "CRÍTICO",
+          "valor": 0.3438
+        },
+        {
+          "metrica": "variacao_aprovacao",
+          "nivel": "CRÍTICO",
+          "valor": 0.1716
+        },
+        {
+          "metrica": "impacto_desigual",
+          "nivel": "ALERTA",
+          "valor": 0.863
+        },
+        {
+          "metrica": "variaveis_com_drift",
+          "nivel": "CRÍTICO",
+          "valor": 2,
+          "detalhe": "LIMIT_BAL, PAY_1"
+        },
+        {
+          "metrica": "variaveis_em_atencao",
+          "nivel": "ALERTA",
+          "valor": 1,
+          "detalhe": "PAY_AMT1"
+        }
+      ],
+      "metricas": {
+        "auc": 0.6355437085482682,
+        "brier": 0.21860945108965496,
+        "recall_inadimplentes": 0.571875,
+        "taxa_aprovacao": 0.5508262393590385,
+        "pd_media": 0.31968478514206206,
+        "inadimplencia_real": 0.32048072108162245,
+        "inadimplencia_aprovados": 0.24909090909090909,
+        "custo_medio": 0.6775162744116174,
+        "psi_score": 0.3437693047709329,
+        "impacto_desigual": 0.8629629629629629,
+        "latencia_ms": 6.3,
+        "memoria_mb": 449.3,
+        "cpu_segundos": 41.2
+      },
+      "psi": {
+        "LIMIT_BAL": 0.4602,
+        "PAY_1": 0.3858,
+        "PD": 0.3438,
+        "PAY_AMT4": 0.018,
+        "PAY_AMT6": 0.0169,
+        "PAY_AMT1": 0.0165,
+        "BILL_AMT2": 0.0162,
+        "PAY_AMT2": 0.0154,
+        "BILL_AMT3": 0.0128,
+        "PAY_AMT3": 0.0122,
+        "BILL_AMT5": 0.0116,
+        "PAY_6": 0.0078,
+        "BILL_AMT4": 0.0076,
+        "BILL_AMT1": 0.0075,
+        "BILL_AMT6": 0.0061,
+        "PAY_AMT5": 0.0054,
+        "PAY_4": 0.0046,
+        "PAY_5": 0.0038,
+        "PAY_3": 0.0034,
+        "PAY_2": 0.0024
+      }
+    },
+    {
+      "lote": "mês 6",
+      "linhas_recebidas": 1997,
+      "linhas_escoradas": 1997,
+      "situacao": "PROCESSADO",
+      "status": "CRÍTICO",
+      "linhas_invalidas": 0,
+      "alertas": [
+        {
+          "metrica": "queda_auc",
+          "nivel": "CRÍTICO",
+          "valor": 0.1816
+        },
+        {
+          "metrica": "psi_score",
+          "nivel": "CRÍTICO",
+          "valor": 0.5375
+        },
+        {
+          "metrica": "variacao_aprovacao",
+          "nivel": "CRÍTICO",
+          "valor": 0.1996
+        },
+        {
+          "metrica": "impacto_desigual",
+          "nivel": "ALERTA",
+          "valor": 0.8544
+        },
+        {
+          "metrica": "variaveis_com_drift",
+          "nivel": "CRÍTICO",
+          "valor": 2,
+          "detalhe": "LIMIT_BAL, PAY_1"
+        },
+        {
+          "metrica": "variaveis_em_atencao",
+          "nivel": "ALERTA",
+          "valor": 1,
+          "detalhe": "PAY_AMT1"
+        }
+      ],
+      "metricas": {
+        "auc": 0.600436103703056,
+        "brier": 0.24567441737743054,
+        "recall_inadimplentes": 0.5575842696629213,
+        "taxa_aprovacao": 0.5227841762643965,
+        "pd_media": 0.3447359483014783,
+        "inadimplencia_real": 0.35653480220330497,
+        "inadimplencia_aprovados": 0.3017241379310345,
+        "custo_medio": 0.7516274411617426,
+        "psi_score": 0.5374535360648612,
+        "impacto_desigual": 0.8544376572044555,
+        "latencia_ms": 8.2,
+        "memoria_mb": 449.3,
+        "cpu_segundos": 43.2
+      },
+      "psi": {
+        "LIMIT_BAL": 0.9096,
+        "PD": 0.5375,
+        "PAY_1": 0.5253,
+        "PAY_AMT1": 0.0332,
+        "PAY_AMT2": 0.0196,
+        "PAY_AMT4": 0.0166,
+        "BILL_AMT3": 0.0152,
+        "BILL_AMT4": 0.0148,
+        "PAY_AMT3": 0.0141,
+        "BILL_AMT6": 0.0137,
+        "BILL_AMT1": 0.0121,
+        "BILL_AMT5": 0.0114,
+        "PAY_4": 0.0096,
+        "PAY_AMT5": 0.009,
+        "BILL_AMT2": 0.0081,
+        "PAY_2": 0.0073,
+        "PAY_6": 0.006,
+        "PAY_3": 0.0055,
+        "PAY_5": 0.0055,
+        "PAY_AMT6": 0.0049
+      }
+    }
+  ],
+  "analise_causal": [
+    {
+      "cenario": "sem intervenção",
+      "auc": 0.7766211794503367,
+      "taxa_aprovacao": 0.7254296679459369,
+      "inadimplencia_aprovados": 0.12305922944220817,
+      "custo_medio": 0.4103954613716002,
+      "efeito_auc": 0.0,
+      "efeito_custo": 0.0
+    },
+    {
+      "cenario": "só PAY_1",
+      "auc": 0.7147684546449655,
+      "taxa_aprovacao": 0.5362089103954614,
+      "inadimplencia_aprovados": 0.12151859343395052,
+      "custo_medio": 0.5031703654263308,
+      "efeito_auc": -0.061852724805371184,
+      "efeito_custo": 0.09277490405473054
+    },
+    {
+      "cenario": "só LIMIT_BAL",
+      "auc": 0.7731778450860491,
+      "taxa_aprovacao": 0.7129150675788419,
+      "inadimplencia_aprovados": 0.12241076653013458,
+      "custo_medio": 0.4149007175037544,
+      "efeito_auc": -0.0034433343642875647,
+      "efeito_custo": 0.0045052561321541895
+    },
+    {
+      "cenario": "só PAY_AMT1",
+      "auc": 0.7772293696862635,
+      "taxa_aprovacao": 0.7168363090271984,
+      "inadimplencia_aprovados": 0.12150837988826815,
+      "custo_medio": 0.41031203070248623,
+      "efeito_auc": 0.0006081902359268421,
+      "efeito_custo": -8.343066911398189e-05
+    },
+    {
+      "cenario": "data drift (as três)",
+      "auc": 0.7095450680478221,
+      "taxa_aprovacao": 0.5044218254630403,
+      "inadimplencia_aprovados": 0.11892160105855111,
+      "custo_medio": 0.5142666444184882,
+      "efeito_auc": -0.06707611140251457,
+      "efeito_custo": 0.10387118304688803
+    },
+    {
+      "cenario": "concept drift",
+      "auc": 0.6355571585139458,
+      "taxa_aprovacao": 0.7254296679459369,
+      "inadimplencia_aprovados": 0.29304197814836114,
+      "custo_medio": 0.7696479225763391,
+      "efeito_auc": -0.14106402093639092,
+      "efeito_custo": 0.35925246120473886
+    },
+    {
+      "cenario": "data drift + concept drift",
+      "auc": 0.6073541267345257,
+      "taxa_aprovacao": 0.5044218254630403,
+      "inadimplencia_aprovados": 0.2924247436321535,
+      "custo_medio": 0.7303520774236609,
+      "efeito_auc": -0.169267052715811,
+      "efeito_custo": 0.3199566160520607
+    }
+  ],
+  "tarefas": [
+    {
+      "timestamp": "2026-12-24T14:56:23.050+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "63ab921d0b5341e9",
+      "task": "limpeza",
+      "linhas": 30000,
+      "latency_ms": 187.2
+    },
+    {
+      "timestamp": "2026-12-24T14:56:23.101+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "6a6dd919af374d22",
+      "task": "validacao",
+      "lote": "referência",
+      "linhas": 17979,
+      "latency_ms": 50.9
+    },
+    {
+      "timestamp": "2026-12-24T14:56:23.619+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "1a06c0a5be684f0b",
+      "task": "treino",
+      "linhas": 17979,
+      "latency_ms": 300.5
+    },
+    {
+      "timestamp": "2026-12-24T14:56:28.312+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "3ef168dbe96546de",
+      "task": "linha_de_base",
+      "linhas": 17979,
+      "latency_ms": 4692.2
+    },
+    {
+      "timestamp": "2026-12-24T14:56:29.742+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "85cddab733af4f27",
+      "task": "teste_de_vies",
+      "linhas": 17979,
+      "latency_ms": 1430.3
+    },
+    {
+      "timestamp": "2026-12-24T14:56:33.780+00:00",
+      "level": "ERROR",
+      "event": "task_failed",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "error": "lote 'lote corrompido' bloqueado: 7 regras violadas, 234 de 2037 linhas com erro",
+      "span_id": "b72433969aff497b",
+      "task": "validacao",
+      "lote": "lote corrompido",
+      "linhas": 2037,
+      "latency_ms": 76.8
+    },
+    {
+      "timestamp": "2026-12-24T14:56:33.845+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "2706445696cb4688",
+      "task": "validacao",
+      "lote": "mês 1",
+      "linhas": 1998,
+      "latency_ms": 16.7
+    },
+    {
+      "timestamp": "2026-12-24T14:56:33.852+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "47ae57a6beda41d3",
+      "task": "escoragem",
+      "lote": "mês 1",
+      "linhas": 1998,
+      "latency_ms": 7.1
+    },
+    {
+      "timestamp": "2026-12-24T14:56:35.782+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "d5349e7710514cfe",
+      "task": "drift",
+      "lote": "mês 1",
+      "linhas": 1998,
+      "latency_ms": 1929.5
+    },
+    {
+      "timestamp": "2026-12-24T14:56:35.811+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "969f1caf7e194ea6",
+      "task": "desempenho",
+      "lote": "mês 1",
+      "linhas": 1998,
+      "latency_ms": 28.2
+    },
+    {
+      "timestamp": "2026-12-24T14:56:35.881+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "bc9eda3b01c64ef8",
+      "task": "validacao",
+      "lote": "mês 2",
+      "linhas": 1998,
+      "latency_ms": 21.5
+    },
+    {
+      "timestamp": "2026-12-24T14:56:35.888+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "1c9230447d544543",
+      "task": "escoragem",
+      "lote": "mês 2",
+      "linhas": 1998,
+      "latency_ms": 7.3
+    },
+    {
+      "timestamp": "2026-12-24T14:56:37.513+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "a09cc381caac4a7c",
+      "task": "drift",
+      "lote": "mês 2",
+      "linhas": 1998,
+      "latency_ms": 1624.7
+    },
+    {
+      "timestamp": "2026-12-24T14:56:37.534+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "f9f0a4c7911a4dea",
+      "task": "desempenho",
+      "lote": "mês 2",
+      "linhas": 1998,
+      "latency_ms": 20.8
+    },
+    {
+      "timestamp": "2026-12-24T14:56:37.592+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "f7bb190434464aaf",
+      "task": "validacao",
+      "lote": "mês 3",
+      "linhas": 1998,
+      "latency_ms": 16.7
+    },
+    {
+      "timestamp": "2026-12-24T14:56:37.598+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "bc0ccde8619f4b47",
+      "task": "escoragem",
+      "lote": "mês 3",
+      "linhas": 1998,
+      "latency_ms": 6.7
+    },
+    {
+      "timestamp": "2026-12-24T14:56:39.593+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "0b79ae02b15241ae",
+      "task": "drift",
+      "lote": "mês 3",
+      "linhas": 1998,
+      "latency_ms": 1994.5
+    },
+    {
+      "timestamp": "2026-12-24T14:56:39.621+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "9771d0630a264487",
+      "task": "desempenho",
+      "lote": "mês 3",
+      "linhas": 1998,
+      "latency_ms": 27.4
+    },
+    {
+      "timestamp": "2026-12-24T14:56:39.684+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "f8218839c1f24bcb",
+      "task": "validacao",
+      "lote": "mês 4",
+      "linhas": 1998,
+      "latency_ms": 19.4
+    },
+    {
+      "timestamp": "2026-12-24T14:56:39.692+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "240af605a7a6463f",
+      "task": "escoragem",
+      "lote": "mês 4",
+      "linhas": 1998,
+      "latency_ms": 6.8
+    },
+    {
+      "timestamp": "2026-12-24T14:56:41.421+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "a7cf200057674774",
+      "task": "drift",
+      "lote": "mês 4",
+      "linhas": 1998,
+      "latency_ms": 1729.6
+    },
+    {
+      "timestamp": "2026-12-24T14:56:41.447+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "37f313a432494b70",
+      "task": "desempenho",
+      "lote": "mês 4",
+      "linhas": 1998,
+      "latency_ms": 24.9
+    },
+    {
+      "timestamp": "2026-12-24T14:56:41.517+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "2d9277ef13b64d9c",
+      "task": "validacao",
+      "lote": "mês 5",
+      "linhas": 1997,
+      "latency_ms": 22.5
+    },
+    {
+      "timestamp": "2026-12-24T14:56:41.524+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "8a87c50d67424265",
+      "task": "escoragem",
+      "lote": "mês 5",
+      "linhas": 1997,
+      "latency_ms": 6.3
+    },
+    {
+      "timestamp": "2026-12-24T14:56:43.317+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "585fb5fb785f4826",
+      "task": "drift",
+      "lote": "mês 5",
+      "linhas": 1997,
+      "latency_ms": 1793.6
+    },
+    {
+      "timestamp": "2026-12-24T14:56:43.343+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "7b8207da4aca480c",
+      "task": "desempenho",
+      "lote": "mês 5",
+      "linhas": 1997,
+      "latency_ms": 25.4
+    },
+    {
+      "timestamp": "2026-12-24T14:56:43.406+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "99963f146aa54be9",
+      "task": "validacao",
+      "lote": "mês 6",
+      "linhas": 1997,
+      "latency_ms": 21.7
+    },
+    {
+      "timestamp": "2026-12-24T14:56:43.415+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "a9393b38c50c48ea",
+      "task": "escoragem",
+      "lote": "mês 6",
+      "linhas": 1997,
+      "latency_ms": 8.2
+    },
+    {
+      "timestamp": "2026-12-24T14:56:45.359+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "784d566454f24d2d",
+      "task": "drift",
+      "lote": "mês 6",
+      "linhas": 1997,
+      "latency_ms": 1944.5
+    },
+    {
+      "timestamp": "2026-12-24T14:56:45.378+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "ae74a9f382104128",
+      "task": "desempenho",
+      "lote": "mês 6",
+      "linhas": 1997,
+      "latency_ms": 18.7
+    },
+    {
+      "timestamp": "2026-12-24T14:56:52.634+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "a812e050445d4d3f",
+      "task": "relatorios_evidently",
+      "linhas": 11986,
+      "latency_ms": 7231.7
+    },
+    {
+      "timestamp": "2026-12-24T14:56:52.943+00:00",
+      "level": "INFO",
+      "event": "task_succeeded",
+      "trace_id": "423a7007281d4f05b743f4b7c3747b04",
+      "span_id": "2d69ee1e70dc4f4b",
+      "task": "analise_causal",
+      "linhas": 11986,
+      "latency_ms": 308.4
+    }
+  ]
+}
