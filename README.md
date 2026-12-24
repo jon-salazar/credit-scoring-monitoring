@@ -11,9 +11,9 @@ Tech Challenge da Fase 4 (Model Monitoring and Security) da pós em Machine Lear
 ## O que aconteceu na simulação
 
 - **O modelo perdeu poder de separação.** O AUC caiu de 0,782 na referência para 0,600 no mês 6.
-- **O prejuízo apareceu entre os aprovados.** A inadimplência desse grupo foi de 11,6% para 30,2%.
+- **A inadimplência simulada cresceu entre os aprovados.** Foi de 11,6% para 30,2%.
 - **O lote com erros não chegou ao modelo.** O contrato bloqueou 2.037 registros, dos quais 234 tinham algum problema, e nenhuma predição foi feita.
-- **O maior PSI não era o maior problema.** O limite de crédito teve o PSI mais alto (0,91) e quase não afetou o AUC. O estrago veio da mudança no comportamento dos clientes, que o PSI não enxerga.
+- **O maior PSI não era o maior problema.** O limite de crédito teve o PSI mais alto (0,91) e quase não afetou o AUC. Nesta simulação, a maior queda veio da mudança no comportamento dos clientes, que o PSI não enxerga.
 
 O drift é simulado. Os números medem a resposta do monitoramento a um choque conhecido e não preveem inadimplência real.
 
@@ -77,6 +77,7 @@ O contrato está em [`contract.py`](src/credit_monitor/contract.py) e usa Pander
 | Atraso | De -2 a 9 meses, a escala do dataset |
 | Pagamentos | Nunca negativos |
 | Categorias | Só os códigos documentados |
+| Lote vazio | Bloqueado, porque não há o que avaliar |
 | Estrutura | Tipos exatos, sem coluna a mais nem a menos |
 
 O dataset não tem renda. O limite de crédito é a variável mais próxima e recebe as regras que valeriam para ela.
@@ -89,8 +90,10 @@ Os dois primeiros meses não têm alteração. Do mês 3 ao 6, o choque cresce d
 
 | Tipo | O que muda na simulação, na intensidade máxima |
 |---|---|
-| Data drift | 45% dos clientes atrasam mais um ou dois meses (`PAY_1`); o limite cai até 50% (`LIMIT_BAL`); o último pagamento cai até 60% (`PAY_AMT1`) |
+| Perturbação das entradas, com rótulo fixo | 45% dos clientes atrasam mais um ou dois meses (`PAY_1`); o limite cai até 50% (`LIMIT_BAL`); o último pagamento cai até 60% (`PAY_AMT1`) |
 | Concept drift | 20% dos bons pagadores sem atraso ficam inadimplentes, sem nenhuma mudança nas variáveis de entrada |
+
+A perturbação muda a distribuição das entradas, que é o que o PSI e o KS medem. Mas ela **não é data drift puro**: cada cliente conserva o rótulo que já tinha, e a relação entre entrada e resultado também muda. Entre os clientes com `PAY_1` igual a 2, a inadimplência cai de 69,5% para 27,1%, porque bons pagadores passam a exibir esse atraso. A [análise causal](#análise-causal) mostra a diferença ao lado de um data drift puro.
 
 `PAY_1` e `LIMIT_BAL` são as duas variáveis mais importantes do modelo, segundo a [importância por permutação](reports/importancia.csv).
 
@@ -117,6 +120,7 @@ O monitor apontou as três variáveis alteradas e nenhuma outra. O caso de `PAY_
 - **Logs:** cada tarefa grava uma linha JSON em `logs/pipeline.jsonl`, com nível, duração, volume e erro. Um `trace_id` liga todos os eventos da execução.
 - **MLflow:** guarda parâmetros, métricas e versão do modelo, além de uma execução por lote com o PSI de cada variável. O lote bloqueado aparece como falha.
 - **Painel:** reúne pipeline, modelo e infraestrutura em um arquivo HTML.
+- **O que não foi medido também aparece.** Uma métrica impossível de calcular gera o alerta "não avaliado", em vez de passar como normal. Os grupos fora da auditoria de vieses ficam listados por lote.
 
 ![Execuções no MLflow](docs/img/mlflow.png)
 
@@ -143,7 +147,16 @@ O mês 2 gerou dois alertas sem nenhuma alteração nos dados. Com cerca de 2.00
 2. **Drift sem queda de desempenho:** investigar a origem e acompanhar o próximo lote.
 3. **Queda de desempenho:** enviar os pedidos perto do corte para análise humana, retreinar com dados recentes e comparar os dois modelos, inclusive por grupo, antes de trocar.
 
-No mundo real, a inadimplência só é conhecida semanas depois. Até lá, os sinais disponíveis são o contrato, o PSI das variáveis e o PSI do score.
+### Monitoramento imediato e tardio
+
+O pipeline recebe cada lote já com o resultado de cada cliente. É uma simplificação acadêmica: no mundo real, a inadimplência só é conhecida semanas depois.
+
+| Quando | Sinais |
+|---|---|
+| Imediato, sem rótulo | Contrato, PSI das variáveis, PSI do score, taxa de aprovação, razão entre grupos, latência e memória |
+| Tardio, com rótulo | AUC, inadimplência dos aprovados e aprovação dos bons pagadores |
+
+A diferença muda a data do alarme. O alerta crítico do mês 3 depende do AUC. Só com os sinais imediatos, o mês 3 ficaria em alerta, e o crítico viria no mês 4, pela variação da taxa de aprovação.
 
 ## Etapa 4: governança e LGPD
 
@@ -167,7 +180,7 @@ Outras medidas de privacidade desde a concepção:
 
 - Logs, painel e alertas têm apenas contagens e métricas.
 - O contrato rejeita qualquer coluna não prevista, como um CPF enviado por engano.
-- A auditoria ignora grupos com menos de 100 pessoas, para reduzir o risco de reidentificação.
+- A auditoria não calcula taxas de grupos com menos de 100 pessoas, para reduzir o risco de reidentificação. O nome desses grupos é informado.
 - A planilha original, o modelo e os logs não vão para o repositório.
 
 ### Base legal
@@ -211,6 +224,8 @@ Retirar os atributos aproximou os grupos em todos os casos e quase não custou d
 
 Entre os bons pagadores, os jovens de 18 a 25 anos são aprovados em 76,1% dos casos, contra 83,1% na faixa de 26 a 40. Excluir a idade não resolve, porque limite e histórico carregam parte dessa informação. A razão entre grupos é verificada em todo lote, e a revisão humana é a proteção para casos individuais.
 
+Essa verificação mensal tem um ponto cego. Escolaridade "outros", estado civil "outros" e 61 anos ou mais têm menos de 100 clientes em todos os lotes e ficam de fora. O primeiro é justamente o que leva a referência a 0,770. O painel e os logs listam os omitidos, porque **não avaliado não quer dizer sem viés**. Em uma operação real, a saída seria acumular vários meses antes de medir esses grupos.
+
 ### Análise causal
 
 O PSI mostra que uma variável mudou, mas não que ela causou a queda do modelo. Em dados reais, crise, corte de limite e atraso acontecem juntos, e a correlação não separa um do outro:
@@ -226,7 +241,7 @@ graph LR
   M --> D[Decisão de crédito]
 ```
 
-Na simulação, a causa é conhecida, porque o choque é aplicado por nós. Cada cenário altera um fator nas mesmas 11.986 linhas. A diferença para o cenário sem intervenção é o efeito daquele fator:
+Na simulação, a causa é conhecida, porque o choque é aplicado por nós. Cada cenário altera um fator nas mesmas 11.986 linhas. A diferença para o cenário sem intervenção é o efeito daquele fator, na intensidade máxima da simulação:
 
 | Intervenção | AUC | Efeito no AUC | Inadimplência dos aprovados |
 |---|---|---|---|
@@ -234,21 +249,36 @@ Na simulação, a causa é conhecida, porque o choque é aplicado por nós. Cada
 | Só `PAY_1` | 0,715 | -0,062 | 12,2% |
 | Só `LIMIT_BAL` | 0,773 | -0,003 | 12,2% |
 | Só `PAY_AMT1` | 0,777 | +0,001 | 12,2% |
-| Data drift, as três juntas | 0,710 | -0,067 | 11,9% |
+| As três entradas juntas | 0,710 | -0,067 | 11,9% |
 | Concept drift | 0,636 | -0,141 | 29,3% |
-| Data drift e concept drift | 0,607 | -0,169 | 29,2% |
+| Entradas e concept drift | 0,607 | -0,169 | 29,2% |
+
+Para separar os dois tipos de drift, um cenário extra faz data drift puro. Ele sorteia clientes, sem editar nenhum, até `PAY_1` ter a mesma distribuição do cenário "Só `PAY_1`":
+
+| Cenário | AUC | Inadimplência prevista | Inadimplência observada |
+|---|---|---|---|
+| Nenhuma intervenção | 0,777 | 22,1% | 22,1% |
+| `PAY_1` perturbado, rótulo fixo | 0,715 | 32,5% | 22,1% |
+| Data drift puro em `PAY_1` | 0,815 | 37,7% | 37,2% |
+
+As duas últimas linhas têm o mesmo drift em `PAY_1`. No data drift puro, o modelo acerta o novo nível de risco e o AUC não cai. Na perturbação, ele espera uma inadimplência que não acontece.
 
 Três conclusões:
 
 1. **O tamanho do drift não indica o tamanho do dano.** `LIMIT_BAL` tem o maior PSI e efeito quase nulo.
-2. **Os dois tipos de drift prejudicam de formas diferentes.** O data drift faz o modelo recusar mais clientes. O concept drift faz o modelo aprovar quem não vai pagar.
-3. **Monitorar só as entradas não basta.** O concept drift não altera nenhuma variável, logo só aparece quando os rótulos chegam. No mês 3, o PSI do score ainda era 0,025 e o AUC já estava em nível crítico.
+2. **O que derruba o modelo é a quebra da relação entre entrada e resultado.** Na perturbação das entradas, ele recusa clientes que pagariam. No concept drift, aprova quem não vai pagar. No data drift puro, continua funcionando.
+3. **Monitorar só as entradas não basta.** O PSI de `PAY_1` não distingue a perturbação do data drift puro, e o concept drift não altera nenhuma variável. A diferença só aparece quando os rótulos chegam. No mês 3, o PSI do score ainda era 0,025 e o AUC já estava em nível crítico.
+
+**Alcance.** Estes são efeitos de intervenções artificiais sobre as métricas do modelo, não estimativas de causa na economia real. A ordem entre eles depende das intensidades escolhidas: com o concept drift a 25%, em um teste à parte do pipeline, o AUC cairia só para 0,731, menos que com as três entradas a 100% (0,710).
 
 O corte de limite também pede cuidado na leitura. O banco reduz o limite de quem já considera arriscado, então limite baixo e inadimplência andam juntos sem que um cause o outro.
 
 ## Limitações
 
 - O choque é artificial, e a simulação não reproduz uma crise real.
+- A linha de base vem de cinco modelos da validação cruzada, e a produção, do modelo final. O efeito medido é pequeno: sem choque, a diferença de AUC é 0,005 e o PSI do score é 0,006.
+- O corte de 25% supõe probabilidades calibradas. Elas são antes do choque, segundo uma medição à parte do pipeline: o erro médio de calibração, em dez faixas, é 0,008 na referência e 0,014 na produção. No mês 6, sobe para 0,147, e o corte deixa de ser confiável. Os custos que definem o corte são ilustrativos.
+- O pipeline não separa a escoragem imediata da avaliação tardia, que depende do rótulo.
 - Os dados são de Taiwan, em 2005, e não representam clientes brasileiros.
 - Só há clientes que já tinham cartão. Pedidos recusados não aparecem, e o modelo não aprende com eles.
 - Os limites de alerta são pontos de partida e devem ser calibrados com o histórico da operação.
@@ -260,7 +290,7 @@ O corte de limite também pede cuidado na leitura. O banco reduz o limite de que
 | [`data.py`](src/credit_monitor/data.py) | Download, limpeza, pseudonimização e divisão |
 | [`contract.py`](src/credit_monitor/contract.py) | Contrato de dados |
 | [`model.py`](src/credit_monitor/model.py) | Treino, escoragem e desempenho |
-| [`simulate.py`](src/credit_monitor/simulate.py) | Data drift, concept drift e lote corrompido |
+| [`simulate.py`](src/credit_monitor/simulate.py) | Perturbação das entradas, data drift puro, concept drift e lote corrompido |
 | [`drift.py`](src/credit_monitor/drift.py) | Comparação com o Evidently |
 | [`observability.py`](src/credit_monitor/observability.py) | Logs, limites e alertas |
 | [`fairness.py`](src/credit_monitor/fairness.py) | Auditoria de vieses |
